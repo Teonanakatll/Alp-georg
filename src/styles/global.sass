@@ -1,0 +1,647 @@
+@use '@/styles/shared/variables' as *
+@use '@/styles/shared/breakpoints' as *
+// @use '@/styles/button'
+// USER VARIABLES SECTION
+//  100 - Thin (Hairline)
+//  200 - Extra Light (Ultra Light)
+//  300 - Light
+//  400 - Regular (Normal)
+//  500 - Medium
+//  600 - Semi Bold (Demi Bold)
+//  700 - Bold
+//  800 - Extra Bold (Ultra Bold)
+//  900 - Black (Heavy)
+// Стандартные брейкпоинты Bootstrap 5:
+// xs — 0px
+// sm — 576px
+// md — 768px
+// lg — 992px
+// xl — 1200px
+// xxl — 1400px
+// IMPORT SECTION
+
+// @import 'node_modules/bootstrap/scss/bootstrap-reboot.scss' // Bootstrap Reboot collection
+@use 'bootstrap/scss/bootstrap-grid.scss'
+
+
+// FONTS LOAD SECTION
+
+@mixin font($fname, $fstyle, $fweight, $furl)
+	@font-face
+		font-family: $fname
+		font-style: $fstyle
+		font-weight: $fweight
+		src: url($furl) format('woff2')
+		font-display: swap
+
+@include font('roboto-t', normal, 300, '../assets/fonts/roboto-v29-cyrillic-300.woff2')
+@include font('roboto-t', normal, 500, '../assets/fonts/roboto-v29-cyrillic-500.woff2')
+@include font('roboto-t', normal, 700, '../assets/fonts/roboto-v29-cyrillic-700.woff2')
+@include font('raleway-t', normal, 300, '../assets/fonts/raleway-v22-cyrillic-300.woff2')
+@include font('raleway-t', normal, 500, '../assets/fonts/raleway-v22-cyrillic-500.woff2')
+@include font('raleway-t', normal, 600, '../assets/fonts/raleway-v22-cyrillic-600.woff2')
+@include font('raleway-t', normal, 700, '../assets/fonts/raleway-v22-cyrillic-700.woff2')
+@include font('raleway-t', normal, 800, '../assets/fonts/raleway-v22-cyrillic-800.woff2')
+@include font('raleway-t', normal, 900, '../assets/fonts/raleway-v22-cyrillic-900.woff2')
+
+
+// GENERAL CSS SETTINGS
+
+*, *::after, *::before
+	box-sizing: border-box
+
+body
+	min-height: 100%
+	font-family: $userfont
+	font-size: $fontsize
+	line-height: $lineheight
+	color: $textcolor
+	min-width: 320px
+	position: relative
+	overflow-x: hidden
+
+html, body
+	// box-sizing: border-box
+	scroll-behavior: smooth
+
+
+::placeholder
+	color: #666
+
+::selection
+	background-color: $accent
+	color: #fff
+
+input, textarea
+	outline: none
+	&:focus:required:invalid
+		border-color: red
+	&:required:valid
+		border-color: green
+
+
+ul[class], ol[class] 
+	padding: 0
+
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, figure, figcaption, blockquote, dl, dd 
+	margin: 0
+
+ul[class] 
+	list-style: none
+
+// делает изображения адаптивные
+.img-responsive
+	display: block
+	max-width: 100%
+	height: auto
+	&.img-width
+		width: 100%
+input, button, textarea, select 
+	font: inherit
+
+button
+	margin: 0
+	padding: 0
+	border: none
+	cursor: pointer
+
+a
+	text-decoration: none
+	color: inherit
+
+input:focus, button:focus, textarea:focus
+	outline: 2px solid $accent
+
+.main-wrapper
+	display: flex
+	flex-direction: column
+	min-height: 100vh
+	max-width: 1280px
+	margin: 0 auto
+
+.main-content
+	flex: 1 0 auto
+
+.footer 
+	flex: 0 0 auto
+	background-color: $accent
+
+.container
+	max-width: 1200px
+	margin: 0 auto
+	padding: 0 15px
+
+
+.container-fluid
+	display: flex
+	flex-direction: column
+	max-width: 1280px
+	padding: 100px 80px
+	@include media-breakpoint-down(lg)
+		padding: 80px 40px
+	@include media-breakpoint-down(md)
+		padding: 70px 20px
+	@include media-breakpoint-down(sm)
+		padding: 60px 10px
+
+section
+	width: 100%
+
+
+.top-wrap
+	position: absolute
+	width: 100%
+	top: 0
+	left: 0
+	z-index: 5
+
+.top-line
+	color: #fff
+	height: 100px
+	position: relative
+	display: flex
+	align-items: center
+	justify-content: center
+	&::after
+		content: ''
+		border: 1px solid rgba(#fff, .1)
+		position: absolute
+		top: 100px
+		left: 0
+		width: 100%
+	@include media-breakpoint-down(md)
+		&::after
+			display: none
+
+.mobile-menu-button
+	display: none
+	text-transform: uppercase
+	cursor: pointer
+	color: rgba(#fff, .8)
+	transition: color .25s ease
+	padding-bottom: 9px
+	&.active
+		color: $accent
+	&:hover, &:focus
+		color: $accent
+	.fa
+		margin-right: 5px
+	@include media-breakpoint-down(md)
+		display: block
+	@include media-breakpoint-down(sm)
+		margin-top: 90px
+		position: absolute
+		left: 25px
+
+.mobile-menu
+	display: none                       // по умолчанию скрыто!!!!!!!!!!!!!!!!
+	background-color: $dark
+	position: relative
+	margin-top: 10px
+	.top-menu
+		position: relative
+		display: block
+		padding: 0
+		margin: 0
+		li
+			height: 50px
+			display: block
+			text-transform: uppercase
+			padding: 0
+			margin: 0 15px
+			display: flex
+			justify-content: center
+			align-items: center
+			border-top-right-radius: 10px
+			border-bottom-left-radius: 10px
+			a
+				color: rgba(#fff, .7)
+				width: 100%
+				text-align: center
+				display: flex
+				align-items: center
+				justify-content: center
+		
+	
+.logo
+	position: absolute
+	left: 50px
+	color: #fff
+	text-decoration: none
+	@include media-breakpoint-down(lg)
+		left: 30px
+	@include media-breakpoint-down(md)
+		left: 40px
+		top: 30px
+	@include media-breakpoint-down(sm)
+		left: 10px
+
+	&-wood
+		font-family: raleway-t, sans-serif
+		text-transform: uppercase
+		font-weight: 700
+		font-size: 17px
+		line-height: 17px
+		padding-left: 20px
+		&::before
+			content: ''
+			display: inline-block
+			position: relative
+			bottom: -1px
+			width: 15px
+			height: 15px
+			border: 2.4px solid $accent
+			margin-right: 5px
+			border-top-right-radius: 5px
+			border-bottom-left-radius: 5px
+	&-arch
+		font-family: raleway-t, sans-serif
+		font-size: 12px
+		font-weight: 300
+		padding-left: 40px
+		line-height: 12px
+		color: rgba(#fff, .5)
+		letter-spacing: 2.9px
+		position: relative
+		top: 1px
+
+
+.menu
+	color: #fffafa
+	font-weight: 500
+	@include media-breakpoint-down(lg)
+		padding-left: 38px
+	@include media-breakpoint-down(md)
+		padding-left: 20px
+		margin-top: 80px
+		display: none
+	ul, li
+		padding: 0
+		margin: 0
+		list-style-type: none
+		li
+			display: inline-block
+			// 
+			margin-right: 10px
+			transition: background-color .25s ease-in-out
+			border-top-right-radius: 5px
+			border-bottom-left-radius: 5px
+			&.active
+				padding: 2px 15px
+			&.active, &:hover
+				background-color: $accent
+				a
+					color: #fff
+			a
+				display: block
+				width: 100%
+				height: 100%
+				padding: 2px 15px
+				text-decoration: none
+				color: #fffafa
+				transition: color .25s ease-in-out
+
+.sect-menu.white-menu
+	padding-top: 50px
+	padding-bottom: 50px
+	box-shadow: 0 10px 40px rgba(#000, 0.2)
+	position: relative
+	@include media-breakpoint-down(sm)
+		padding-bottom: 70px
+	.top-wrap
+		// width: inherit
+	.top-line
+		.mobile-menu-button
+			color: $textcolor
+			font-weight: 700
+			&:hover, &.active
+				color: $accent
+		.logo
+			color: $deep
+			&-arch
+				color: rgba($deep, .77)
+		.menu
+			a
+				color: $textcolor
+				&:hover
+					color: #fff
+		.soc
+			background-color: rgba(0, 0, 0, .4)
+			li
+				a
+					img
+						opacity: .8
+				&:hover
+					img
+						opacity: 1
+
+.lang-switch
+	display: flex
+	gap: 10px
+	position: absolute
+	right: 80px
+	top: 120px
+
+	.lang-btn
+		background-color: rgba(#202328, .4)
+		width: 43px
+		height: 29px
+		border-radius: 5px
+		font-size: 18px
+		line-height: 1.7
+		text-align: center
+		font-weight: 800
+		color: #ffffff
+		text-transform: uppercase
+		transition: background-color .25s ease, color .25s ease
+		&:hover, &.active
+			background-color: $accent
+			color: #fff
+	.ka
+		font-size: 22px
+		line-height: 1.1
+		padding-bottom: 4px
+	@include media-breakpoint-down(lg)
+		top: 105px
+		right: 33px
+		.lang-btn
+			height: 26px
+			line-height: 1.7
+			font-size: 16px
+		.ka
+			line-height: 1.1
+			font-size: 18px
+	@include media-breakpoint-down(md)
+		right: 40px
+		top: 80px
+	@include media-breakpoint-down(sm)
+		right: 25px
+		gap: 7px
+		.lang-btn
+			height: 20px
+			width: 35px
+			font-size: 13px
+			line-height: 1.7
+		.ka
+			font-size: 15px
+			line-height: 1.1
+
+.soc
+	position: absolute
+	right: 80px
+	background-color: rgba(#fff, .25)
+	padding: 0 8px
+	border-radius: 10em
+	margin-top: 5px
+	@include media-breakpoint-down(lg)
+		right: 30px
+	@include media-breakpoint-down(md)
+		right: 40px
+		top: 30px
+	@include media-breakpoint-down(sm)
+		right: 25px
+
+	ul, li
+		padding: 0
+		margin: 0
+		list-style-type: none
+	li
+		margin-top: 2px
+	li
+		display: inline-block
+		padding: 5px 5px 2px
+		svg, img
+			height: 16px
+		img
+			opacity: .8
+			z-index: 100
+			&:hover
+				opacity: 1.5
+
+			&.big
+				height: 15px
+
+.top_header
+	display: flex
+	justify-content: center
+	align-items: center
+	flex-direction: column
+	padding-top: 10px
+	h1
+		text-align: center
+		font-weight: 900
+		font-size: 26px
+		text-transform: uppercase
+		margin-bottom: 25px
+	p
+		width: 450px
+		text-align: center
+		font-size: 15px
+		color: #585858
+		margin-bottom: 50px
+	@include media-breakpoint-down(sm)
+		h1
+			font-size: 20px
+		p
+			width: 90%
+
+footer
+	.container-footer
+
+		position: relative
+
+		background-color: $deep
+		color: rgba(#fff, .7)
+		padding-top: 80px
+		position: relative
+		.middle-header
+			color: #fff
+			margin-bottom: 20px
+			font-weight: 700
+			font-size: 25px
+		@include media-breakpoint-down(lg)
+			padding: 60px 40px 80px
+		@include media-breakpoint-down(md)
+			height: auto
+			padding-top: 50px
+			.middle-header
+				padding-top: 20px
+		@include media-breakpoint-down(sm)
+			padding-left: 20px
+			padding-right: 20px
+	.logo-footer
+		position: relative
+		left: 0
+		color: rgba(#fff, .5)
+		margin-bottom: 30px
+		.logo-wood
+			&::before
+				border-color: rgba(#fff, .5)
+
+.footer-left
+	text-align: left
+	h3
+		margin-bottom: 10px
+	p
+		font-size: 14px
+		
+// .footer-nav
+// 	display: flex
+// 	flex-direction: column
+// 	justify-content: center
+
+.footer-menu
+	display: flex
+	flex-direction: column
+	align-items: center
+	ul, li
+		padding: 0
+		margin: 0
+		list-style-type: none
+	li
+		margin-bottom: 10px
+		&.active
+			text-decoration: underline
+			color: $accent
+		a
+			text-decoration: none
+			display: inline-block
+			color: rgba(#fffafa, .7)
+			font-weight: 500
+			transition: color .25s ease, text-decoration .25s ease
+			&:hover
+				color: $accent
+				text-decoration: underline
+	.header-wrap
+		margin-bottom: 0
+		.middle-header
+			margin-bottom: 0
+	.decor-border
+		margin: 0
+		margin-bottom: 20px
+	@include media-breakpoint-down(md)
+		.header-wrap
+			background-color: $dark
+		h3, .decor-border
+			margin-left: 70px
+		li
+			text-align: center
+			a, &.active
+				display: block
+				padding: 15px 0
+	@include media-breakpoint-down(sm)
+		h3, .decor-border
+			margin-left: 20px
+
+
+.footer-right
+	position: relative
+	h3
+		margin-top: 0
+	.decor-border
+		margin: 0
+		margin-bottom: 20px
+	p
+		font-size: 13px
+		margin-bottom: 35px
+	.soc-footer
+		.soc-border
+			a
+				height: 15px
+		ul, li
+			padding: 0
+			margin: 0
+			list-style-type: none
+		li
+			display: inline-block
+			margin-right: 5px
+			&:hover
+				.soc-border
+					background-color: $accent
+					border-color: $accent
+				img
+					opacity: 1
+
+			img
+				height: 15px
+				width: 15px
+				position: relative
+				bottom: 1px
+				opacity: .5
+				transition: opacity .25s ease-out
+
+	@include media-breakpoint-down(lg)
+		.soc-footer
+			li
+				margin-right: 5px
+			.soc-border
+				width: 30px
+				height: 30px
+	@include media-breakpoint-down(md)
+		.soc-footer
+			.soc-border
+				width: 40px
+				height: 40px
+
+.soc-border
+	width: 39px
+	height: 39px
+	border: 1px solid rgba(#fff, .25)
+	border-top-right-radius: 5px
+	border-bottom-left-radius: 5px
+	display: flex
+	justify-content: center
+	align-items: center
+	transition: border-color .25s ease, background-color .25s ease
+
+.anchor-top
+	width: 50px
+	height: 50px
+	border: none
+	background-color: $accent
+	position: absolute
+	bottom: 25px
+	right: 25px
+	cursor: pointer
+	text-decoration: none
+	.icon-up 
+		display: inline-block
+		font-size: 35px
+		font-weight: 600
+		padding-bottom: 5px
+		line-height: 1
+		transition: transform .5s ease
+	&:hover
+		background-color: lighten($accent, 5)
+		.icon-up
+			transform: rotate(360deg)
+
+
+.button
+	display: inline-block
+	border: none
+	color: #fff
+	text-decoration: none
+	background-color: $accent
+	padding: 12px 30px
+	font-size: 14px
+	text-transform: uppercase
+	font-weight: 700
+	border-top-right-radius: 5px
+	border-bottom-left-radius: 5px
+	text-align: center
+	// position: relative
+	outline: none
+	cursor: pointer
+	transition: background-color .1s eace
+	&:hover, &:focus
+		text-decoration: none
+		color: #fff
+	&:hover
+		background-color: lighten($accent, 5%)
+	&:active
+		background-color: darken($accent, 5%)
+	@include media-breakpoint-down(sm)
+		padding: 10px 20px
+		font-size: 14px
+		font-size: 12px

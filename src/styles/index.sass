@@ -1,0 +1,545 @@
+@use '@/styles/shared/variables' as *
+@use '@/styles/shared/breakpoints' as *
+
+
+.head
+	background-color: $dark
+	width: 100%
+	height: 660px
+	padding: 10px
+	position: relative
+	@include media-breakpoint-down(sm)
+		height: 500px
+
+.slider-img
+	height: 100%
+	width: 100.12%
+	border-radius: 10px
+	overflow: hidden
+	position: relative
+	&::before
+		content: ''
+		position: absolute
+		width: 100%
+		height: 100%
+		background-color: rgba(#000, .05)
+		z-index: 2
+	.slider-img__slide
+		height: 100%
+		width: 100%
+		overflow: hidden
+	.slider-img__bg
+		height: 100%
+		width: 100%
+		object-fit: cover
+	@include media-breakpoint-down(sm)
+		// height: 550px
+		// .slider-img__slide
+		// 	// height: 500px
+
+.slider-text
+	position: absolute
+	overflow: hidden
+	top: 0
+	left: 0
+	z-index: 3
+	width: 100%
+	height: 100%
+	&__slide
+		padding-top: 300px
+		color: $light-div
+	&__content
+		font-family: raleway-t, sans-serif
+		margin-left: 80px
+		max-width: 690px
+	&__title
+		font-weight: 600
+		font-size: 58px
+
+		line-height: 58px
+		margin-left: -4px
+		margin-bottom: 0
+		text-transform: uppercase
+	&__header
+		font-size: 16px
+		font-weight: 600
+		background-color: $accent
+		display: inline-block
+		padding: 10px 15px
+		border-top-right-radius: 5px
+		border-bottom-left-radius: 5px
+		margin-top: 22px
+		margin-bottom: 0
+	&__desc
+		width: 450px
+		font-weight: 300
+		font-size: 16px
+		background-color: rgba($dark, .85)
+		border-top-right-radius: 5px
+		border-bottom-left-radius: 5px
+		margin-top: 27px
+		margin-right: 145px
+		padding: 15px 20px
+		line-height: 2.3
+	@include media-breakpoint-down(lg)
+		&__title
+			font-size: 45px
+		&__desc
+			line-height: 1.8
+			padding: 12px 15px
+		&__content
+			margin-left: 60px
+			width: 480px
+	@include media-breakpoint-down(md)
+		&__content
+			margin-left: 50px
+			width: 500px
+	@include media-breakpoint-down(sm)
+		&__slide
+			padding-top: 220px
+		&__content
+			margin-left: 20px
+			width: 90%
+		&__title
+			font-size: 28px
+			line-height: 1.7
+		&__header
+			font-size: 14px
+			padding: 8px 10px
+		&__desc
+			font-size: 14px
+			padding: 8px 10px
+			width: 90%
+
+.section-trust
+	color: $dark-header
+	.container-deep
+		background-color: $deep
+	.trust-header
+		position: relative
+		margin-bottom: 40px
+		&::after
+			content: ''
+			z-index: 1
+			display: inline-block
+			position: absolute
+			height: 1px
+			width: 255px
+			bottom: -20px
+			left: 0
+			background-color: $dark-div
+	.trust-text
+		font-family: raleway-t
+		font-size: 18px
+		font-weight: 900
+		text-transform: uppercase
+		line-height: 1.8 
+		width: 440px
+	.trust-content
+		text-align: right
+		position: relative
+		height: 100%
+		&__button
+			white-space: nowrap
+			display: inline-block
+			position: absolute
+			bottom: 0
+			right: 0
+		&__title
+			width: 300px
+			float: right
+			margin-bottom: 20px
+		&__phone
+			float: right
+			font-family: roboto-t, sans-serif
+			color: #fff
+			font-weight: 200
+			font-size: 28px
+			margin-bottom: 18px
+			white-space: nowrap
+	@include media-breakpoint-down(lg)
+		.trust-header-wrap
+			width: 100%
+			text-align: center
+		.trust-header
+			text-align: center
+			display: block
+			margin-bottom: 50px
+			&::after
+				width: 100%
+		.trust-text
+			text-align: center
+			width: 100%
+		.trust-content
+			margin-top: 35px
+			display: flex
+			flex-direction: column
+			justify-content: center
+			align-items: center
+			&__title
+				font-size: 16px
+				font-weight: 600
+				float: none
+				width: 360px
+				text-align: center
+			&__phone
+				margin: 0
+				float: none
+				padding-bottom: 20px
+			&__button
+				position: relative
+				margin-bottom: 20px
+	@include media-breakpoint-down(md)
+		.trust-content__title
+			width: 100%
+	@include media-breakpoint-down(sm)
+		.container-deep
+			padding: 60px 20px
+		.trust-header
+			font-size: 22px
+		.trust-text
+			font-size: 15px
+		.trust-content__phone
+			font-size: 25px
+
+
+
+//                            heder-block
+.heder-block
+	color: $light-div
+	background-color: $dark
+	height: 450px
+	display: flex
+	position: relative
+	justify-content: top
+	p
+		max-width: 450px
+		text-align: left
+		font-size: 16px
+		line-height: 1.7
+	.decor-line
+		margin: 0
+		padding: 0
+		width: 1px
+		height: 120px
+		position: absolute
+		top: 65px
+		left: 50%
+		background-color: $dark-div
+	.right, h2
+		margin-left: 50px
+	p.right
+		text-align-last: left
+		font-weight: 900
+		color: $accent
+		font-size: 16px
+		text-transform: uppercase
+		margin-bottom: 5px
+	h2
+		font-weight: 900
+		font-size: 29px
+		line-height: 1.2
+	@include media-breakpoint-down(lg)
+		p
+			margin-right: 25px
+		h2
+			margin-left: 35px
+			font-size: 25px
+	@include media-breakpoint-down(md)
+		height: 500px
+		.decor-line
+			display: none
+		.right, h2
+			margin-left: 15px
+		h3
+			font-size: 25px
+		.small-text
+			text-align: left
+			max-width: 500px
+			margin: 0
+			margin-left: 15px
+			position: relative
+			margin-top: 30px
+	@include media-breakpoint-down(sm)
+		height: 470px
+		p.right
+			margin-bottom: 5px
+			margin-left: 0
+		h3
+			margin-bottom: 20px
+			margin-left: 0
+		p.small-text
+			margin-left: 0
+
+//                            sect projects
+.projects
+	position: relative
+	height: 100%
+.projects-bot
+	position: relative
+	margin-top: -220px
+	.projects-item
+		text-decoration: none
+		position: relative
+		margin-bottom: 25px
+		&:hover, &:focus
+			&::after
+				background-color: $accent
+		&-img
+			object-fit: cover
+		&-top
+			height: 240px
+			position: relative
+		&__content
+			position: absolute
+			bottom: 12px
+			left: 12px
+			height: 75px
+			width: 93%
+			padding-left: 5px
+			color: $light-div
+			border-top-right-radius: 10px
+			border-bottom-left-radius: 10px
+			background-color: rgba(#000, 0.5)
+			&-header
+				font-size: 20px
+				font-weight: 600
+				padding-top: 15px
+				line-height: 1.2
+				margin-bottom: 3px
+			&-price
+				font-size: 16px
+				font-family: roboto-t, sans-serif
+				font-weight: 500
+				color: $accent
+				line-height: 0.7
+		&-list
+			height: 125px
+			font-size: 17px
+			font-weight: 600
+			line-height: 110%
+			margin-top: 16px
+			margin-left: 10px
+			li
+				margin-bottom: 5px
+		&-decor
+			height: 30px
+			.bottom
+				width: 100%
+				height: 4px
+				position: absolute
+				bottom: 0
+				background-color: $accent
+			.left, .right
+				width: 4px
+				height: 30px
+				background-color: $accent
+				position: absolute
+			.left
+				left: 0
+			.right
+				right: 0
+	@include media-breakpoint-down(lg)
+		margin-top: -200px
+	@include media-breakpoint-down(md)
+		.projects-item
+			&__content-header
+				font-size: 17px
+	@include media-breakpoint-down(sm)
+		margin-top: -130px
+		.projects-item
+			&-img, &-top
+				height: 200px
+			&::after
+					top: 360px
+			&-list
+				height: 100px
+
+.projects-item-img
+	width: 100%
+	height: 240px
+
+.dots
+	display: flex
+	flex-direction: column
+	justify-content: space-between
+	height: 35px
+	margin-top: 5px
+	position: absolute
+	.dot
+		width: 5px
+		height: 5px
+		background-color: $accent
+		border-radius: 50%
+		transition: background-color .25s ease-in-out
+
+//                                                    benefits
+.benefits
+	background-size: cover
+	background-position: center
+	position: relative
+	z-index: 1
+	color: $light-div
+
+	&::after
+		content: ''
+		position: absolute
+		inset: 0
+		background-color: rgba(#000, .89)
+	& > *
+		z-index: 2
+		position: relative
+	.heder-block
+		background: transparent
+		height: auto
+		p.small-text
+			margin-left: 30px
+	.benefits-items
+		margin-top: 75px
+	.benefits-item
+		margin-bottom: 40px
+		margin-left: 30px
+		&__top
+			display: flex
+			margin-bottom: 24px
+		&__icon
+			min-width: 53px
+			height: 53px
+			border: 1px solid $accent
+			margin-right: 21px
+			border-top-right-radius: 10px
+			border-bottom-left-radius: 10px
+			display: flex
+			align-items: center
+			justify-content: center
+		&__img
+			width: 80%
+			height: 80%
+		&__header
+			max-width: 320px
+			font-weight: 900
+			font-size: 20px
+			line-height: 120%
+			margin-top: 10px
+			color: $accent
+		&__desc
+			// width: 456px
+			font-size: 16px
+			line-height: 170%
+			font-weight: 500
+	&-button__wrap
+		width: 100%
+		display: flex
+		justify-content: center
+		align-items: center
+		.button
+			margin-top: 60px
+	@include media-breakpoint-down(lg)
+		.benefits-item__header
+			font-size: 18px
+	@include media-breakpoint-down(sm)
+		.heder-block
+			h2
+				margin-left: 0
+			p.small-text
+				margin-left: 0
+		.benefits-item
+			margin-left: 10px
+			&__header
+				font-size: 16px
+			&__desc
+				font-size: 14px
+
+//                                                    works
+.works
+	&-slider
+		width: 100%
+		overflow: hidden
+	.swiper-slide
+		// width: 250px
+	&-bot
+		margin-top: -220px
+		padding-left: 10px
+		padding-right: 10px
+	&-item
+		background-color: $accent
+		height: 250px
+		position: relative
+		border: 5px solid #6F7784
+		overflow: hidden
+		transition: border-color .25s ease-in-out
+		&::after
+			content: ''
+			position: absolute
+			inset: 0
+			background-color: rgba(#000, 0.25)
+			transition: background-color .25s ease-in-out
+		&:hover
+			border-color: $accent
+			&::after
+				background-color: rgba(#000,0)
+			.works-item__content
+				background-color: $accent
+			.works-item-img
+				transform: scale(1.05)
+		&-top
+			height: 100%
+		&-img
+			height: 100%
+			width: 100%
+			object-fit: cover
+			transition: transform .25s ease-in-out
+		&__content
+			height: 56px
+			width: 90%
+			position: absolute
+			z-index: 2
+			bottom: 12px
+			left: 12px
+			background-color: rgba(#6F7784, 0.6)
+			color: $light-div
+			display: flex
+			align-items: center
+			border-top-right-radius: 10px
+			border-bottom-left-radius: 10px
+			transition: background-color .25s ease-in-out
+		&__content-header
+			display: inline-block
+			padding-left: 12px
+	&-button__wrap
+		display: flex
+		align-items: center
+		justify-content: center
+		margin-top: 60px
+	@include media-breakpoint-down(sm)
+		.header-works
+			height: 550px
+		&-bot
+			margin-top: -190px
+
+//                                                     overlay
+.overlay
+	// псевдоелемент класса overlay  будет отвечать за оверлей при наведении
+	background-size: cover
+	background-position: center
+	position: relative
+	display: block
+	&::before
+		content: ''
+		background-color: $dark
+		position: absolute
+		inset: 0
+		bottom: 15px
+		opacity: 0
+		transition: opacity .25s ease-in-out
+	&:hover
+		&::before
+			opacity: 0.25
+	// @include media-breakpoint-down(lg) 
+	// 	fill: #00CE9EFF
+
+// header
+// 	height: 150vh
+
+
+
